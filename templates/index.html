@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Insight Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🎓 Student Insight Dashboard</h1>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Student Name"
+                   required>
+
+            <input type="number"
+                   name="math"
+                   placeholder="Math Marks"
+                   required>
+
+            <input type="number"
+                   name="science"
+                   placeholder="Science Marks"
+                   required>
+
+            <input type="number"
+                   name="english"
+                   placeholder="English Marks"
+                   required>
+
+            <button type="submit">Analyze Performance</button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result">
+
+            <h2>📊 Analysis Report</h2>
+
+            <p><strong>Name:</strong> {{ result.name }}</p>
+
+            <p><strong>Average:</strong> {{ result.average }}</p>
+
+            <p><strong>Rank:</strong> {{ result.rank }}</p>
+
+            <p><strong>Grade:</strong> {{ result.grade }}</p>
+
+            <h3>Performance Graph</h3>
+<img src="/static/chart.png" alt="Performance Graph" width="500">
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
